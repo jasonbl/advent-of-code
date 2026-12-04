@@ -12,24 +12,24 @@ import (
 )
 
 func main() {
-	data, err := os.ReadFile("2026/input/day1.txt")
+	data, err := os.ReadFile("2026/day1/input.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	input := strings.Split(string(data), "\n")
-	set := make(map[int]int)
+	input := strings.Fields(string(data))
+	counts := make(map[int]int, len(input))
 	for _, s := range input {
 		num, err := strconv.Atoi(s)
 		if err != nil {
 			log.Fatal(err)
 		}
 
-		set[num]++
+		counts[num]++
 	}
 
-	sorted := slices.SortedFunc(maps.Keys(set), func(one, two int) int {
-		return cmp.Compare(set[two], set[one])
+	sorted := slices.SortedFunc(maps.Keys(counts), func(one, two int) int {
+		return cmp.Compare(counts[two], counts[one])
 	})
 
 	fmt.Printf("Part 1: %d\n", sorted[0]*sorted[1]*sorted[2])
